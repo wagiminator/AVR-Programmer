@@ -61,7 +61,9 @@ Install the [Arduino IDE](https://www.arduino.cc/en/software) if you haven't alr
 - Click **Upload**.
 
 ## Installing Drivers for the picoAVR
-On Linux, you don't need to install a driver. The implementation includes Windows Compatible ID (WCID) code for automated driver installation on Windows. If this doesn't work, Windows users may need to install a driver manually using the Zadig tool (https://zadig.akeo.ie/). Click on "Options" -> "List all devices" and select the USBasp. Then install the libusb-win32 driver. Now select the SerialUPDI and install the CDC driver. To do this, the picoAVR must be connected to your PC.
+On Linux, you don't need to install a driver. The implementation includes Windows Compatible ID (WCID) code for automated driver installation on Windows. If this doesn't work, Windows users may need to install a driver manually using the Zadig tool (https://zadig.akeo.ie/). Click on "Options" -> "List all devices" and select the USBasp. Then install the WinUSB driver (to do so, click the arrow next to the Install button, select "Install Driver" and then click "Replace Driver"). Now select the SerialUPDI and install the CDC driver. To do this, the picoAVR must be connected to your PC.
+
+Note: Since the picoAVR is a composite device (USBasp plus CDC COM port), some Windows setups have problems with it: avrdude reports *cannot find USB device with vid=0x16c0 pid=0x5dc*. In tests, the picoAVR worked with the WinUSB driver, but it may be necessary to repeat the driver installation after reconnecting the device. Official Windows builds of avrdude 7.x and later reportedly do not support composite USBasp devices; the MinGW builds (avrdude-mingw-*) from https://github.com/mcuee/avrdude work. On Linux, the picoAVR works without any driver installation.
 
 # Operating Instructions
 - Select the programming voltage (3.3V or 5V) with the voltage selection switch.
